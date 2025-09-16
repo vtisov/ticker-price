@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  ticker-price:
+    build: .
+    container_name: ticker-price
+    environment:
+      - HTTP_PORT=${HTTP_PORT:-3000}
+      - COMMISSION_PCT=${COMMISSION_PCT:-0.0001}
+      - PRICE_UPDATE_SECONDS=10
+    ports:
+      - "${HTTP_PORT:-3000}:${HTTP_PORT:-3000}"
+    restart: unless-stopped
+
+
